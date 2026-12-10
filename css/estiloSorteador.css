@@ -1,121 +1,342 @@
-/* Reset básico para remover margens padrão */
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+    /* Paleta Frutiger Aero Roxo, Lilás e Branco */
+    --aero-sky-top: #5a189a;
+    --aero-sky-mid: #7b2cbf;
+    --aero-deep: #240046;
+    --aero-abyss: #10002b;
+    --aero-lilac: #c77dff;
+    --aero-lavender: #e0aaff;
+    --aero-ice: #f3d5ff;
+    --aero-white: #ffffff;
+
+    --aero-bg:
+        radial-gradient(circle at 20% 12%, rgba(224, 170, 255, 0.34) 0%, transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(199, 125, 255, 0.36) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(157, 78, 221, 0.3) 0%, transparent 55%),
+        linear-gradient(165deg, #5a189a 0%, #240046 48%, #10002b 100%);
+
+    --glass-panel: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(224, 170, 255, 0.16) 48%,
+        rgba(36, 0, 70, 0.62) 100%
+    );
+
+    --glass-input: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.2) 0%,
+        rgba(16, 0, 43, 0.65) 100%
+    );
+
+    --gloss-button: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(224, 170, 255, 0.88) 46%,
+        #9d4edd 52%,
+        #5a189a 100%
+    );
+
+    --aero-glow: 0 0 26px rgba(224, 170, 255, 0.38), 0 18px 45px rgba(16, 0, 43, 0.68);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/* Configuração do fundo e centralização na tela */
 body {
     min-height: 100vh;
+    background: var(--aero-bg);
+    color: var(--aero-white);
+    font-family: 'Plus Jakarta Sans', sans-serif;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
-                      url("https://images.unsplash.com/photo-1629196914168-3a2652305f9f?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    color: #ffffff;
-    padding: 20px;
+    padding: 24px 16px;
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
 }
 
-/* Cartão principal centralizado */
-.container {
-    background: rgba(255, 255, 255, 0.15);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 16px;
-    padding: 40px 35px;
+/* Faixas de luz difusa no fundo */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -20%;
+    background:
+        radial-gradient(ellipse 65% 28% at 50% 18%, rgba(255, 255, 255, 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 22% at 75% 65%, rgba(224, 170, 255, 0.18), transparent 75%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Painel principal estilo vidro luminoso */
+body > div,
+body > main,
+body > section,
+.container,
+.sorteador-box {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    max-width: 400px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    text-align: center;
+    max-width: 460px;
+    background: var(--glass-panel);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 22px;
+    padding: 34px 28px;
+    box-shadow:
+        var(--aero-glow),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.78),
+        inset 0 -2px 12px rgba(199, 125, 255, 0.28);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
 }
 
-/* Título */
-h1 {
-    font-size: 2rem;
-    margin-bottom: 25px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+/* Reflexo superior sutil dentro do painel */
+body > div::before,
+body > main::before,
+body > section::before,
+.container::before,
+.sorteador-box::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 14px;
+    right: 14px;
+    height: 36%;
+    border-radius: 18px 18px 60% 60%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+}
+
+/* Título principal */
+h1,
+.titulo {
+    position: relative;
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(2.1rem, 5vw, 2.85rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--aero-white);
+    text-shadow:
+        0 2px 12px rgba(157, 78, 221, 0.75),
+        0 0 26px rgba(224, 170, 255, 0.55);
+    margin-bottom: 6px;
+}
+
+/* Rótulos */
+label {
+    position: relative;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--aero-ice);
+    letter-spacing: 0.02em;
+    margin-top: 6px;
+    text-shadow: 0 1px 6px rgba(16, 0, 43, 0.55);
 }
 
 /* Campos de entrada */
-.campo {
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    margin-bottom: 18px;
-}
-
-label {
-    font-size: 0.95rem;
-    margin-bottom: 6px;
-    font-weight: 500;
-}
-
-input[type="number"] {
-    padding: 12px;
-    border-radius: 8px;
-    border: none;
-    outline: none;
+input[type="number"],
+input[type="text"] {
+    position: relative;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: var(--glass-input);
+    color: var(--aero-white);
+    font-family: 'Plus Jakarta Sans', sans-serif;
     font-size: 1rem;
-    background: rgba(255, 255, 255, 0.9);
-    color: #333;
-    transition: transform 0.2s, box-shadow 0.2s;
+    font-weight: 600;
+    outline: none;
+    box-shadow:
+        inset 0 2px 6px rgba(16, 0, 43, 0.6),
+        0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
 }
 
-input[type="number"]:focus {
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
-    transform: scale(1.01);
+input[type="number"]:focus,
+input[type="text"]:focus {
+    border-color: var(--aero-lavender);
+    box-shadow:
+        inset 0 2px 6px rgba(16, 0, 43, 0.5),
+        0 0 0 3px rgba(224, 170, 255, 0.35),
+        0 0 18px rgba(199, 125, 255, 0.45);
 }
 
-/* Botão Sortear */
+/* Botão "Sortear" glossy roxo/lilás/branco */
+button,
+input[type="button"],
+input[type="submit"],
 .btn-sortear {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #6e8efb, #a777e3);
-    color: white;
-    font-size: 1.1rem;
-    font-weight: bold;
+    position: relative;
+    margin-top: 12px;
+    padding: 14px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 14px;
+    background: var(--gloss-button);
+    color: #1a0033;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
-    transition: opacity 0.3s, transform 0.2s;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    box-shadow:
+        0 10px 24px rgba(123, 44, 191, 0.48),
+        0 0 20px rgba(224, 170, 255, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
+    transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    align-self: center;
+    min-width: 175px;
 }
 
+button:hover,
+input[type="button"]:hover,
+input[type="submit"]:hover,
 .btn-sortear:hover {
-    opacity: 0.92;
     transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+        0 14px 30px rgba(157, 78, 221, 0.6),
+        0 0 28px rgba(224, 170, 255, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
+button:active,
+input[type="button"]:active,
+input[type="submit"]:active,
 .btn-sortear:active {
-    transform: translateY(0);
+    transform: translateY(1px);
 }
 
-/* Resultado do sorteio */
-#sorteado {
-    margin-top: 25px;
-    font-size: 2.2rem;
-    color: #ffeb3b;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-    min-height: 40px;
-}
-
-/* Rodapé fixo na parte inferior */
-footer {
-    position: fixed;
-    bottom: 0;
-    width: 100%;
+/* Área de destaque do resultado */
+p:last-of-type,
+#resultado,
+.resultado {
+    position: relative;
+    margin-top: 14px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: linear-gradient(
+        180deg,
+        rgba(224, 170, 255, 0.22) 0%,
+        rgba(90, 24, 154, 0.55) 100%
+    );
+    border: 1px solid rgba(224, 170, 255, 0.6);
+    color: var(--aero-white);
+    font-family: 'Exo 2', sans-serif;
+    font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+    font-weight: 700;
     text-align: center;
-    padding: 12px;
-    background: rgba(0, 0, 0, 0.6);
-    font-size: 0.85rem;
-    color: #e0e0e0;
+    letter-spacing: 0.03em;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        0 8px 24px rgba(36, 0, 70, 0.45);
+    text-shadow: 0 0 16px rgba(224, 170, 255, 0.65);
+    overflow: hidden;
+}
+
+/* Animação para o número sorteado (e para o bloco de resultado) */
+@keyframes popNumero {
+    0% {
+        opacity: 0;
+        transform: scale(0.45) translateY(10px);
+        filter: blur(6px);
+    }
+    55% {
+        opacity: 1;
+        transform: scale(1.16) translateY(-2px);
+        filter: blur(0);
+    }
+    80% {
+        transform: scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes brilhoPulso {
+    0%, 100% {
+        text-shadow:
+            0 0 10px rgba(255, 255, 255, 0.8),
+            0 0 22px rgba(224, 170, 255, 0.85),
+            0 0 36px rgba(157, 78, 221, 0.7);
+    }
+    50% {
+        text-shadow:
+            0 0 16px rgba(255, 255, 255, 1),
+            0 0 32px rgba(224, 170, 255, 1),
+            0 0 48px rgba(199, 125, 255, 0.95);
+    }
+}
+
+/* Caso o número fique dentro de um <span>, <strong>, <b> ou classe específica */
+p:last-of-type span,
+p:last-of-type strong,
+p:last-of-type b,
+#resultado span,
+#resultado strong,
+.resultado span,
+.numero-sorteado {
+    display: inline-block;
+    color: var(--aero-white);
+    font-weight: 800;
+    font-size: 1.25em;
+    animation:
+        popNumero 0.55s cubic-bezier(0.22, 1.35, 0.36, 1) forwards,
+        brilhoPulso 2.4s ease-in-out infinite 0.55s;
+}
+
+/* Animação automática caso o texto inteiro esteja direto no <p> ou #resultado */
+p:last-of-type,
+#resultado,
+.resultado {
+    animation: popNumero 0.45s cubic-bezier(0.22, 1.35, 0.36, 1);
+}
+
+/* Responsividade em telas menores (mobile) */
+@media (max-width: 480px) {
+    body {
+        padding: 16px 12px;
+    }
+
+    body > div,
+    body > main,
+    body > section,
+    .container,
+    .sorteador-box {
+        padding: 26px 18px;
+        border-radius: 18px;
+    }
+
+    button,
+    input[type="button"],
+    input[type="submit"],
+    .btn-sortear {
+        width: 100%;
+    }
+}
+
+/* Responsividade em telas maiores (desktop) */
+@media (min-width: 900px) {
+    body > div,
+    body > main,
+    body > section,
+    .container,
+    .sorteador-box {
+        padding: 40px 36px;
+    }
 }
