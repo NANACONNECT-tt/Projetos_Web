@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portifólio</title>
+    <title>Portfólio</title>
     <link rel="icon" href="https://img.icons8.com/?size=100&id=qrOXrfUDKkOX&format=png&color=000000">
 <style>
 * {
@@ -31,8 +31,21 @@ header {
 }
 
 header h1 {
-    font-size: 2rem;
+    /* Fonte se adapta automaticamente entre 1.5rem (celular) e 2.2rem (desktop) */
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
 }
+
+.container {
+    /* CSS Grid responsivo: cria colunas automáticas de no mínimo 280px */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 3rem 1.5rem;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
 .card {
     background-color: #ffffff;
     border: 2px solid #d8bfd8;
@@ -42,11 +55,8 @@ header h1 {
     box-shadow: 0 6px 15px rgba(138, 43, 226, 0.15);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     
-    /* Define largura e altura fixas para manter os dois cards iguais */
-    width: 420px;
-    height: 400px;
-    
-    /* Alinha o conteúdo verticalmente */
+    /* Largura fluida ocupando 100% da coluna do grid */
+    width: 100%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -59,10 +69,10 @@ header h1 {
 }
 
 .card h4 {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: #6a0dad;
-    /* Define uma altura fixa para os títulos para que imagens fiquem no mesmo alinhamento */
-    height: 2.8rem;
+    min-height: 2.8rem;
+    margin-bottom: 1rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -74,45 +84,62 @@ header h1 {
 }
 
 .card img {
-    /* Força todas as imagens a terem o mesmo tamanho exato */
-    width: 300px;
-    height: 300px;
-    object-fit: cover; /* Mantém a proporção sem distorcer a imagem */
+    /* Imagem fluida que mantém a proporção quadrada em qualquer tela */
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 8px;
     transition: opacity 0.3s ease;
+    display: block;
 }
 
 .card img:hover {
     opacity: 0.9;
-}
-.container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
-    padding: 3rem 1.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
 }
 
 footer {
     background-color: #6a0dad;
     color: #ffffff;
     text-align: center;
-    padding: 1rem;
+    padding: 1.5rem 1rem;
     font-size: 0.9rem;
 }
 
-/* Ajustes para telas menores (Celulares) */
+.social-links {
+    margin-top: 0.75rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.social-links a {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.15);
+}
+
+.social-links img {
+    /* Deixa os ícones pretos do icons8 brancos para combinar com o rodapé */
+    filter: brightness(0) invert(1);
+}
+
+/* Ajustes finos para celulares menores */
 @media (max-width: 600px) {
-    header h1 {
-        font-size: 1.5rem;
+    header {
+        padding: 1.5rem 1rem;
     }
-    
+
     .container {
+        grid-template-columns: 1fr; /* Garante 1 card por linha em telas bem estreitas */
         padding: 1.5rem 1rem;
         gap: 1.5rem;
+    }
+
+    .card {
+        padding: 1.25rem;
     }
 }
 </style>
@@ -136,33 +163,40 @@ footer {
                 <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTxnNUsUGe3T9gBfOWgm7K90cly2IuimdW_7UkH1daNw&s=10" alt="Calculadora de Porcentagem">
             </a>
         </div>
-         <div class="card">
+
+        <div class="card">
             <h4>Turismo do Japão</h4>
             <a href="https://nanaconnect-tt.github.io/Turismo-Japao-/">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2BV0s-ex8pUHMDW_wiyEW6jRxU-KdYtK9F7Viy7yM2xQqSt1xJ6DOSIk&s=10" alt="Página de Turismo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2BV0s-ex8pUHMDW_wiyEW6jRxU-KdYtK9F7Viy7yM2xQqSt1xJ6DOSIk&s=10" alt="Página de Turismo do Japão">
             </a>
         </div>
+
         <div class="card">
             <h4>Música Popular Brasileira</h4>
             <a href="./html/MPB.html">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTOzqh7wxFYkJY3Xn3DzMgQlmePoYtvGGpLtn4VkTIZA&s=10" alt="Página de Turismo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTOzqh7wxFYkJY3Xn3DzMgQlmePoYtvGGpLtn4VkTIZA&s=10" alt="Música Popular Brasileira">
             </a>
         </div>
-        </div>
-         <div class="card">
+
+        <div class="card">
             <h4>Sorteador</h4>
             <a href="./html/sorteador.html">
-                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyOgNfYXQHQX6ZxZF-25bINIDGFT7AhFg8ugiM3cgX9g&s=10" alt="Página de Turismo">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyOgNfYXQHQX6ZxZF-25bINIDGFT7AhFg8ugiM3cgX9g&s=10" alt="Sorteador">
             </a>
         </div>
     </main>
+
     <footer>
-        <p>&copy; 2026 - Todos os direitos reservados. 
-        <br>Contatos</p>
-        <a href="https://github.com/NANACONNECT-tt/Fernanda-Melo">
-        <img width="30" height="30" src="https://img.icons8.com/?size=100&id=62856&format=png&color=000000" alt="Github"></a>
-        <a href="https://www.linkedin.com/in/fernanda-oliveria-de-melo-711315350/">
-        <img width="30" height="30" src="https://img.icons8.com/?size=100&id=98960&format=png&color=000000" alt="Linkedin"></a>
+        <p>&copy; 2026 - Todos os direitos reservados.</p>
+        <p>Contatos</p>
+        <div class="social-links">
+            <a href="https://github.com/NANACONNECT-tt/Fernanda-Melo" target="_blank" rel="noopener">
+                <img width="30" height="30" src="https://img.icons8.com/?size=100&id=62856&format=png&color=000000" alt="GitHub">
+            </a>
+            <a href="https://www.linkedin.com/in/fernanda-oliveria-de-melo-711315350/" target="_blank" rel="noopener">
+                <img width="30" height="30" src="https://img.icons8.com/?size=100&id=98960&format=png&color=000000" alt="LinkedIn">
+            </a>
+        </div>
     </footer>
 </body>
 </html>
