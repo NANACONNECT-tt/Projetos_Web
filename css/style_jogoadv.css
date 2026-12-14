@@ -1,0 +1,476 @@
+/* Importação das fontes retrô, futuristas e pixeladas via Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&family=Orbitron:wght@700;900&family=Press+Start+2P&display=swap');
+
+:root {
+  --bg-dark: #140811;
+  --bg-wine: #240b1d;
+  --pink-light: #ffb8de;
+  --pink-neon: #ff4da6;
+  --pink-hot: #e60073;
+  --pink-shadow: #6b0036;
+  --grid-color: rgba(255, 77, 166, 0.35);
+}
+
+/* =========================================
+   RESET E FUNDO ESPACIAL / GRADE 3D
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-dark);
+  /* Gradiente profundo com estrelas sutis e grade 3D na base */
+  background-image: 
+    /* Estrelas brilhantes */
+    radial-gradient(2px 2px at 15% 15%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 80% 10%, var(--pink-light), transparent),
+    radial-gradient(2px 2px at 45% 25%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 70% 35%, var(--pink-neon), transparent),
+    radial-gradient(2px 2px at 25% 40%, var(--pink-light), transparent),
+    radial-gradient(1px 1px at 90% 28%, #ffffff, transparent),
+    /* Grade estilo Vaporwave / Wireframe na parte inferior */
+    linear-gradient(to top, rgba(255, 77, 166, 0.18) 0%, transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 38px,
+      var(--grid-color) 39px,
+      var(--grid-color) 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 38px,
+      var(--grid-color) 39px,
+      var(--grid-color) 40px
+    ),
+    radial-gradient(circle at center, var(--bg-wine) 0%, var(--bg-dark) 85%);
+  background-size: 
+    100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    100% 100%,
+    100% 45%,
+    100% 45%,
+    100% 100%;
+  background-position: bottom center;
+  background-repeat: no-repeat;
+  color: var(--pink-light);
+  font-family: 'Press Start 2P', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Efeito Scanlines (linhas de TV CRT antiga) sobre toda a tela */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.25) 0px,
+    rgba(0, 0, 0, 0.25) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Elementos decorativos de HUD no topo (estilo corações/bateria da referência) */
+body::after {
+  content: "✦ ✦ ✦ UNLIMITED";
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.65rem;
+  color: var(--pink-light);
+  text-shadow: 0 0 8px var(--pink-neon);
+  letter-spacing: 2px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* =========================================
+   CONTAINER PRINCIPAL (MOLDURA ARCADE)
+   ========================================= */
+.container {
+  width: 100%;
+  max-width: 650px;
+  background: rgba(20, 8, 17, 0.85);
+  backdrop-filter: blur(6px);
+  border: 2px solid var(--pink-neon);
+  box-shadow: 
+    0 0 20px rgba(255, 77, 166, 0.4),
+    inset 0 0 25px rgba(255, 77, 166, 0.2);
+  padding: 40px 30px;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+  animation: fadeInScale 0.6s ease-out;
+}
+
+/* Detalhes brilhantes nos cantos da moldura */
+.container::before,
+.container::after {
+  content: "✦";
+  position: absolute;
+  color: #ffffff;
+  font-size: 1.2rem;
+  text-shadow: 0 0 10px var(--pink-neon), 0 0 20px #ffffff;
+  animation: pulseStar 2s infinite alternate;
+}
+
+.container::before {
+  top: -12px;
+  left: -10px;
+}
+
+.container::after {
+  bottom: -12px;
+  right: -10px;
+}
+
+/* =========================================
+   TIPOGRAFIA 3D NEON (ESTILO "WELCOME")
+   ========================================= */
+h1 {
+  font-family: 'Orbitron', 'Audiowide', sans-serif;
+  font-weight: 900;
+  font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  text-transform: uppercase;
+  font-style: italic;
+  letter-spacing: 2px;
+  color: #ffd6eb;
+  margin-bottom: 18px;
+  line-height: 1.2;
+  /* Efeito 3D extrudado + Brilho Neon Pink */
+  text-shadow:
+    0 1px 0 #ff85c2,
+    0 2px 0 #ff4da6,
+    0 3px 0 #d6006b,
+    0 4px 0 #99004d,
+    0 5px 0 #59002d,
+    0 8px 15px rgba(0, 0, 0, 0.9),
+    0 0 25px rgba(255, 77, 166, 0.9);
+  animation: neonPulse 3s infinite alternate;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(1.3rem, 3.5vw, 1.8rem);
+  color: var(--pink-light);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-shadow:
+    0 2px 0 #b30059,
+    0 4px 0 #4d0026,
+    0 0 15px var(--pink-neon);
+}
+
+h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.7rem, 2vw, 0.85rem);
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 25px 0 15px;
+  text-shadow: 0 0 8px var(--pink-neon);
+  line-height: 1.5;
+}
+
+.container > p {
+  font-size: clamp(0.65rem, 2vw, 0.8rem);
+  color: var(--pink-light);
+  letter-spacing: 1.5px;
+  margin-bottom: 30px;
+  text-shadow: 0 0 6px var(--pink-neon);
+  line-height: 1.6;
+}
+
+/* =========================================
+   TELA INICIAL (#inicio) E SELECT
+   ========================================= */
+#inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(255, 77, 166, 0.4);
+}
+
+select#nivel {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  max-width: 280px;
+  padding: 14px 20px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: #ffffff;
+  background-color: rgba(45, 10, 35, 0.9);
+  border: 2px solid var(--pink-light);
+  box-shadow: 
+    0 0 12px rgba(255, 77, 166, 0.5),
+    inset 0 0 8px rgba(255, 77, 166, 0.3);
+  text-align: center;
+  text-align-last: center;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+select#nivel:hover,
+select#nivel:focus {
+  border-color: #ffffff;
+  box-shadow: 
+    0 0 18px var(--pink-neon),
+    inset 0 0 12px var(--pink-neon);
+}
+
+select#nivel option {
+  background-color: #1f0818;
+  color: var(--pink-light);
+}
+
+/* =========================================
+   BOTÕES RETRÔ ARCADE (ESTILO "PLAY GAME")
+   ========================================= */
+button {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(0.68rem, 2vw, 0.8rem);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(255, 77, 166, 0.35) 0%, rgba(140, 0, 70, 0.7) 100%);
+  border: 2px solid var(--pink-light);
+  padding: 14px 22px;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 
+    0 4px 0 var(--pink-shadow),
+    0 0 12px rgba(255, 77, 166, 0.6),
+    inset 0 0 10px rgba(255, 184, 222, 0.3);
+  transition: all 0.15s ease;
+  margin: 6px;
+}
+
+button:hover {
+  background: linear-gradient(180deg, var(--pink-neon) 0%, var(--pink-hot) 100%);
+  border-color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 
+    0 6px 0 var(--pink-shadow),
+    0 0 22px var(--pink-neon),
+    inset 0 0 12px #ffffff;
+}
+
+button:active {
+  transform: translateY(3px);
+  box-shadow: 
+    0 1px 0 var(--pink-shadow),
+    0 0 10px var(--pink-neon);
+}
+
+/* Destaque extra para o botão PLAY */
+#inicio button {
+  padding: 16px 42px;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   ÁREA DO JOGO (#jogo) E HUD
+   ========================================= */
+#jogo {
+  border-top: 1px dashed rgba(255, 77, 166, 0.4);
+  padding-top: 20px;
+  animation: fadeInScale 0.4s ease-out;
+}
+
+.informacoes {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  background: rgba(40, 10, 32, 0.75);
+  border: 1px solid var(--pink-neon);
+  padding: 14px;
+  margin-bottom: 22px;
+  box-shadow: inset 0 0 12px rgba(255, 77, 166, 0.25);
+}
+
+.informacoes p {
+  font-size: 0.75rem;
+  color: #ffffff;
+  text-shadow: 0 0 6px var(--pink-neon);
+}
+
+.informacoes span {
+  color: var(--pink-neon);
+  font-weight: bold;
+  text-shadow: 0 0 10px var(--pink-neon);
+}
+
+/* Mensagem central de feedback */
+#mensagem {
+  background: rgba(255, 77, 166, 0.12);
+  border-left: 4px solid var(--pink-neon);
+  border-right: 4px solid var(--pink-neon);
+  padding: 14px 12px;
+  margin: 18px 0;
+  font-size: clamp(0.68rem, 2vw, 0.8rem);
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 0 0 8px var(--pink-neon);
+}
+
+/* =========================================
+   ENTRADA DE PALPITE (.entrada)
+   ========================================= */
+.entrada {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+input#palpite {
+  width: 100%;
+  max-width: 240px;
+  padding: 14px 16px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.8rem;
+  color: #ffffff;
+  background: #12050e;
+  border: 2px solid var(--pink-neon);
+  text-align: center;
+  outline: none;
+  box-shadow: 
+    0 0 10px rgba(255, 77, 166, 0.4),
+    inset 0 0 10px rgba(255, 77, 166, 0.25);
+  transition: all 0.2s ease;
+}
+
+input#palpite::placeholder {
+  color: rgba(255, 184, 222, 0.5);
+  font-size: 0.65rem;
+}
+
+input#palpite:focus {
+  border-color: #ffffff;
+  box-shadow: 
+    0 0 18px var(--pink-neon),
+    inset 0 0 12px var(--pink-neon);
+}
+
+/* Remove setas padrão do input number */
+input#palpite::-webkit-outer-spin-button,
+input#palpite::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input#palpite[type=number] {
+  -moz-appearance: textfield;
+}
+
+/* =========================================
+   RESULTADO E BOTÃO REINICIAR
+   ========================================= */
+#resultado {
+  margin: 20px 0;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: #ffd6eb;
+  text-shadow: 0 0 10px var(--pink-neon);
+  min-height: 24px;
+}
+
+#btnReiniciar {
+  margin-top: 15px;
+  border-color: #ffffff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.25) 0%, rgba(230, 0, 115, 0.75) 100%);
+}
+
+/* =========================================
+   ANIMAÇÕES
+   ========================================= */
+@keyframes neonPulse {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 6px rgba(255, 77, 166, 0.6));
+  }
+  100% {
+    filter: brightness(1.15) drop-shadow(0 0 16px rgba(255, 77, 166, 1));
+  }
+}
+
+@keyframes pulseStar {
+  0% {
+    transform: scale(0.9) rotate(0deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.25) rotate(15deg);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================================
+   RESPONSIVIDADE (MOBILE & TABLET)
+   ========================================= */
+@media (max-width: 600px) {
+  body {
+    padding: 15px 10px;
+  }
+
+  body::after {
+    font-size: 0.5rem;
+    top: 10px;
+    left: 12px;
+  }
+
+  .container {
+    padding: 28px 16px;
+  }
+
+  .informacoes {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .entrada {
+    flex-direction: column;
+  }
+
+  input#palpite,
+  button {
+    width: 100%;
+    max-width: 100%;
+    margin: 5px 0;
+  }
+}
